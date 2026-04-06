@@ -13,9 +13,25 @@
     <script>
       //This is a comment it is just for humans, the computer ignores it!
 
-
         //below is a line of code in the audio doesn't start automatically
-        document.querySelector("button").onclick = ctx.resume()
+        document.querySelector(" button ").onclick = ()=> {
+
+            const ctx = new AudioContext();
+
+            const osc = new OscillatorNode(ctx);
+
+            const gain = new GainNode(ctx);
+
+            osc.type = 'square';
+            osc.frequency.value = 350;
+
+            gain.gain.value = 2;
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            ctx.resume();
+            osc.start();
+        }
     </script>
 
 </body>
